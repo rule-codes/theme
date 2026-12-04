@@ -111,11 +111,11 @@ struct `Theme.Product Tests` {
     }
 
     @Test
-    func `MapWithTheme has access to theme`() {
+    func `Map with theme has access to theme`() {
         let product = Theme.Product(light: "value", dark: "value")
-        let mapped = product.mapWithTheme { theme, value in
+        let mapped = product.map(withTheme: { theme, value in
             "\(theme.description):\(value)"
-        }
+        })
         #expect(mapped.light == "light:value")
         #expect(mapped.dark == "dark:value")
     }
@@ -138,10 +138,10 @@ struct `Theme.Product Tests` {
     }
 
     @Test
-    func `ZipWith combines using function`() {
+    func `Zip with combine uses the function`() {
         let a = Theme.Product(light: 10, dark: 20)
         let b = Theme.Product(light: 1, dark: 2)
-        let result = Theme.Product.zipWith(a, b) { $0 + $1 }
+        let result = Theme.Product.zip(a, b) { $0 + $1 }
         #expect(result.light == 11)
         #expect(result.dark == 22)
     }
