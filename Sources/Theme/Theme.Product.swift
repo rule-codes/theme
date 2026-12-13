@@ -64,15 +64,6 @@ extension Theme.Product {
             dark: try transform(.dark, product.dark)
         )
     }
-
-    @available(*, deprecated, renamed: "map(_:withTheme:)")
-    @inlinable
-    public static func mapWithTheme<NewValue, E: Swift::Error>(
-        _ product: Theme.Product<Value>,
-        transform: (Theme, Value) throws(E) -> NewValue
-    ) throws(E) -> Theme.Product<NewValue> {
-        try map(product, withTheme: transform)
-    }
 }
 
 extension Theme.Product {
@@ -89,14 +80,6 @@ extension Theme.Product {
         withTheme transform: (Theme, Value) throws(E) -> NewValue
     ) throws(E) -> Theme.Product<NewValue> {
         try Self.map(self, withTheme: transform)
-    }
-
-    @available(*, deprecated, renamed: "map(withTheme:)")
-    @inlinable
-    public func mapWithTheme<NewValue, E: Swift::Error>(
-        _ transform: (Theme, Value) throws(E) -> NewValue
-    ) throws(E) -> Theme.Product<NewValue> {
-        try map(withTheme: transform)
     }
 }
 
@@ -123,16 +106,6 @@ extension Theme.Product {
             light: try combine(a.light, b.light),
             dark: try combine(a.dark, b.dark)
         )
-    }
-
-    @available(*, deprecated, renamed: "zip(_:_:combine:)")
-    @inlinable
-    public static func zipWith<A, B, E: Swift::Error>(
-        _ a: Theme.Product<A>,
-        _ b: Theme.Product<B>,
-        combine: (A, B) throws(E) -> Value
-    ) throws(E) -> Theme.Product<Value> {
-        try zip(a, b, combine: combine)
     }
 }
 
