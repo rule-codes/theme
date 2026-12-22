@@ -24,7 +24,7 @@ extension Theme: Finite.Enumerable {
 
     @inlinable
     public init(_unchecked: Void, ordinal: Ordinal) {
-        precondition(ordinal.rawValue < Self.count.rawValue, "Theme ordinal must be zero or one")
+        precondition(ordinal.rawValue < Self.count.rawValue)
         self = ordinal.rawValue == 0 ? .light : .dark
     }
 }
