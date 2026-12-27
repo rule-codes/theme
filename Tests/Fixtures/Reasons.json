@@ -1,0 +1,9 @@
+[
+  {
+    "place": "Sources/Theme/Theme.swift init precondition",
+    "digest": "1b72bdb6123fb21a-8c682513fa783ebf",
+    "claim": "precondition",
+    "reason": "The condition belongs to Theme.init(_unchecked:ordinal:). The protocol Finite.Enumerable asks for exactly this initializer, which can neither fail nor return nothing, and its name says that the caller has checked the ordinal. A caller with an unchecked ordinal uses Theme.init(_:), which returns nil from the count on.",
+    "writer": 9694
+  }
+]

@@ -1,6 +1,7 @@
 import Cardinal
 import Finite
 import Ordinal
+import Standard_Library_Extensions_Test_Support
 import Testing
 
 @testable import Theme
@@ -50,6 +51,14 @@ extension `Theme Tests` {
         @Test
         func `Theme from out-of-range ordinal is nil`() {
             #expect(Theme(2) == nil)
+        }
+
+        @Test(.hang)
+        func `The unchecked initializer takes the last ordinal and stops at the first one past it`() async {
+            #expect(Theme(_unchecked: (), ordinal: 1) == .dark)
+            await #expect(processExitsWith: .failure) {
+                print(Theme(_unchecked: (), ordinal: 2))
+            }
         }
 
         @Test
